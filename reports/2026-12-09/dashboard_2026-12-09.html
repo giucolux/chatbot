@@ -1,0 +1,169 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.mv { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.mv-head { display: grid; gap: var(--cds-gap-sm); }
+.mv-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.mv-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.mv-light { display: flex; gap: var(--cds-gap-md); align-items: flex-start; padding: var(--cds-pad-md) var(--cds-pad-lg); border: 1px solid var(--color-warn); border-radius: var(--cds-radius); background: var(--color-panel); }
+.mv-dot { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; background: var(--color-warn); }
+.mv-light p { margin: 0; min-width: 0; }
+.mv h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.mv-card { display: grid; gap: var(--cds-gap-xs); align-content: start; padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+.mv-card .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mv-card .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+.mv-card .d { font-size: var(--cds-font-size-caption); }
+.mv-card .p { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mv-card .p a { color: inherit; }
+.t-compratori { color: var(--color-ok); }
+.t-venditori { color: var(--color-bad); }
+.t-neutro { color: var(--color-fg-muted); }
+.mv-tag { display: inline-block; font-size: var(--cds-font-size-caption); padding: 0 6px; border: 1px solid var(--color-border-line); border-radius: 4px; color: var(--color-fg-muted); margin-left: 4px; }
+.mv-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-xs); max-width: 75ch; }
+.mv-wrap { overflow-x: auto; }
+.mv-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); min-width: 760px; }
+.mv-table th, .mv-table td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--color-border-line); }
+.mv-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.mv-verdict { font-weight: var(--cds-font-weight-medium); }
+.mv-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 75ch; }
+.mv-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.mv-grid-wait { min-height: 120px; }
+</style>
+
+<div class="mv" data-read lang="it">
+  <header class="mv-head" id="intestazione">
+    <h1 class="mv-title">Mercato immobiliare: Mestre, Venezia e provincia</h1>
+    <p class="mv-sub">Report del mercoledì 9 dicembre 2026 · confronto con il report del 2 dicembre · i dati ufficiali non sono settimanali: ogni dato riporta il periodo a cui si riferisce</p>
+  </header>
+
+  <div class="mv-light" id="semaforo">
+    <span class="mv-dot" aria-hidden="true"></span>
+    <p><strong>Semaforo: <span data-draw="semaforo" data-source="kpi" data-field="valore" data-where="id=leverage" class="dash-skeleton">—</span></strong> (indice di leverage compratori <span data-draw="leverage" data-source="kpi" data-field="valore" data-where="id=leverage" class="dash-skeleton">—</span>/100, invariato). Settimana favorevole per chi deve fissare un tasso: l'IRS 25 anni scende di 13 punti base al 3,27%. Sul lato domanda i segnali si indeboliscono: compravendite italiane del Q3 −0,4% su base annua e tempi di vendita in allungamento.</p>
+  </div>
+
+  <section id="kpi">
+    <h2>KPI principali</h2>
+    <div class="mv-grid mv-grid-wait" data-draw="kpi" data-source="kpi"></div>
+  </section>
+
+  <section id="sintesi">
+    <h2>La settimana in 5 righe</h2>
+    <ol class="mv-list">
+      <li>Tassi: IRS 25 anni al 3,27% (−13 bp) e IRS 20 anni al 3,32% (−13 bp); Euribor 3 mesi al 2,753% (−3 bp). Per un mutuo tipo a fisso (IRS + 0,9%) la rata scende di circa 14,5 € al mese, a 1.075 €.</li>
+      <li>BCE del 17 dicembre: il mercato prezza ancora un rialzo di 25 bp (circa 84%). Il variabile salirà, mentre il fisso sembra averlo già incorporato.</li>
+      <li>Compravendite OMI del Q3: circa 174.000 in Italia, −0,4% su base annua (Q2 +0,1%); il 73,6% degli acquisti è prima casa. Immobiliare.it rileva tempi di vendita a 5,5 mesi, +6% in un anno.</li>
+      <li>Prezzi: Immobiliare.it porta Mestre a 2.122 €/mq a ottobre (+0,6% sul mese) e il comune di Venezia a 3.432 €/mq (+2,6% su base annua). La mediana dei 5 portali per Mestre resta 2.190 €/mq.</li>
+      <li>Affitti: canone medio del comune di Venezia 15,38 €/mq (−0,8% sul mese). Mestre resta a circa 12,9 €/mq, con rendimento lordo di circa il 7%.</li>
+    </ol>
+  </section>
+
+  <section id="decisioni">
+    <h2>Decisioni consigliate</h2>
+    <div class="mv-wrap">
+      <table class="mv-table" data-source="decisioni" data-row-key="area">
+        <thead><tr>
+          <th data-field="area">Area / oggetto</th>
+          <th data-field="giudizio">Giudizio</th>
+          <th data-field="confidenza">Confidenza</th>
+          <th data-field="evidenze">Evidenze</th>
+          <th data-field="rischio">Rischio principale</th>
+          <th data-field="azione">Azione entro 7 giorni</th>
+        </tr></thead>
+        <tbody data-draw="decisioni"></tbody>
+      </table>
+    </div>
+    <p class="mv-note">Non è consulenza finanziaria personalizzata. Surroga e rinegoziazione sono opzioni da verificare con la banca, un mediatore creditizio e un professionista abilitato.</p>
+  </section>
+
+  <section id="lacune">
+    <h2>Lacune e qualità dei dati</h2>
+    <ul class="mv-list mv-note">
+      <li>Nel prompt i campi CAP, zone e città sono ancora segnaposto: per questo sono monitorate solo Mestre, Venezia e la provincia.</li>
+      <li>Da questa sessione i siti di Immobiliare.it, Facile.it e MutuiOnline non sono raggiungibili, quindi i valori arrivano dagli estratti dei motori di ricerca. Mancano annunci attivi, nuovi annunci, ribassi e permanenza online a livello di Mestre.</li>
+      <li>Il dato OMI del Q3 arriva da articoli di stampa: il PDF ufficiale con il dettaglio per Venezia non è stato consultato. Per il 7/12 un'altra fonte riporta l'IRS 25 anni al 3,31% invece del 3,33%.</li>
+      <li>I prezzi richiesti dei portali divergono: Immobiliare.it +5% su base annua in Italia a ottobre, idealista −1,1% nel trimestre. Il TAEG di ottobre della Banca d'Italia non è ancora uscito.</li>
+      <li>Sconto, tempi e quota di acquisti a mutuo della Banca d'Italia sono dati nazionali, non specifici per Venezia.</li>
+    </ul>
+  </section>
+
+  <section id="fonti">
+    <h2>Fonti principali</h2>
+    <ul class="mv-list mv-note">
+      <li>Tassi: <a href="https://www.mutuionline.it/news/aggiornamento-tassi/00049129-aggiornamento-tassi-martedi-8-dicembre-2026.asp">MutuiOnline, fixing 08/12/2026</a> · <a href="https://www.teleborsa.it/DettaglioNews/129_2026-11-09_TLB/Mutui-a-ottobre-Tan-medio-del-fisso-al-362-e-del-variabile-al-294.html">TAN medi di ottobre</a> · <a href="https://www.simplybiz.eu/bancaditalia-mutui-tassi-erogazioni-settembre-2026/">TAEG Banca d'Italia, settembre</a> · <a href="https://www.pmi.it/finanza/risparmio/483777/tassi-bce-previsioni.html">Attese BCE del 17/12</a> · <a href="https://www.radiocastelluccio.com/la-bce-alza-i-tassi-ma-il-mutuo-a-tasso-fisso-costa-meno-il-paradosso-di-dicembre/">Fisso in calo prima della BCE</a></li>
+      <li>Portali: <a href="https://www.idealista.it/news/node/466941">idealista, prezzi Q3</a> · <a href="https://www.idealista.it/news/node/490575">idealista, stock Q3</a> · <a href="https://www.idealista.it/news/node/496729">idealista, affitti ottobre</a> · <a href="https://realadvisor.it/wp-content/uploads/2026/10/barometer-it-it-q3-2026.pdf">RealAdvisor, barometro Q3</a> · <a href="https://www.immobiliare.it/mercato-immobiliare/veneto/venezia-provincia/">Immobiliare.it, provincia di Venezia (ott.)</a> · <a href="https://www.immobiliare.it/info/ufficio-stampa/2026/i-tempi-di-vendita-degli-immobili-crescono-in-tutta-italia-6-soprattutto-al-sud-e-nelle-isole-2832/">Immobiliare.it, tempi di vendita</a> · <a href="https://www.wikicasa.it/en/real-estate-quotation/venezia/zona-mestre-carpenedo/">Wikicasa, Mestre-Carpenedo</a></li>
+      <li>Ufficiali: <a href="https://www.bancaditalia.it/pubblicazioni/sondaggio-abitazioni/2026-sondaggio-abitazioni/03/index.html">Banca d'Italia, sondaggio abitazioni Q3</a> · <a href="https://www.istat.it/comunicato-stampa/prezzi-delle-abitazioni-dati-provvisori-ii-trimestre-2026/">ISTAT IPAB Q2</a> · <a href="https://www.lacapitalenews.it/economia/mercato-immobiliare-compravendite-stabili-nel-terzo-trimestre-04-trainano-prima-casa-e-mutui/">Compravendite OMI Q3</a></li>
+      <li>Locazioni brevi a Venezia: <a href="https://www.dire.it/24-10-2024/1091787-basta-keykbox-venezia-affitti-lunghi/">moratoria fino al 31/12/2026</a>, da verificare con il Comune.</li>
+    </ul>
+    <p class="mv-note">Il foglio di calcolo con le formule (report_immobiliare_2026-12-09.xlsx) è nel repository, nella cartella reports/2026-12-09.</p>
+  </section>
+</div>
+
+<script>
+window.mvFmt = (function () {
+  const it = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["", " €"] });
+  return function (r) {
+    const v = +r.valore;
+    if (r.unita === "%") return it.format(Math.abs(v) < 0.02 && v !== 0 && r.id !== "irs25" ? "+.1%" : (r.id === "euribor3m" ? ".3%" : (r.id === "irs25" ? ".2%" : ".1%")))(v);
+    if (r.unita === "€/mq") return it.format(",.0f")(v) + " €/mq";
+    if (r.unita === "€/mese") return it.format(",.0f")(v) + " €/mese";
+    if (r.unita === "€/mq/mese") return it.format(".2f")(v) + " €/mq";
+    if (r.unita === "mesi") return it.format(".1f")(v) + " mesi";
+    return it.format(".1f")(v);
+  };
+})();
+
+function mvLeverage() {
+  const k = dash.data("kpi");
+  if (k.status !== "ok") return null;
+  return k.data.find((r) => r.id === "leverage") || null;
+}
+
+dash.draw("semaforo", (el) => {
+  const r = mvLeverage();
+  if (!r) { el.textContent = "—"; return; }
+  el.classList.remove("dash-skeleton");
+  const v = +r.valore;
+  el.textContent = v >= 55 ? "favorevole ai compratori" : v <= 45 ? "favorevole ai venditori" : "equilibrato";
+});
+
+dash.draw("leverage", (el) => {
+  const r = mvLeverage();
+  if (!r) { el.textContent = "—"; return; }
+  el.classList.remove("dash-skeleton");
+  el.textContent = d3.formatLocale({ decimal: ",", thousands: ".", grouping: [3], currency: ["", ""] }).format(".1f")(+r.valore);
+});
+
+dash.draw("kpi", (el) => {
+  const k = dash.data("kpi");
+  el.replaceChildren();
+  if (k.status === "error") { const p = document.createElement("p"); p.className = "mv-fail"; p.textContent = "Impossibile caricare i KPI."; el.append(p); return; }
+  if (k.status !== "ok") { el.textContent = "—"; return; }
+  el.classList.remove("mv-grid-wait");
+  k.data.filter((r) => r.id !== "leverage").forEach((r) => {
+    const c = document.createElement("div"); c.className = "mv-card"; c.id = "kpi-" + r.id;
+    const a = document.createElement("span"); a.className = "k"; a.textContent = r.kpi;
+    const v = document.createElement("span"); v.className = "v"; v.textContent = window.mvFmt(r);
+    v.setAttribute("data-source", "kpi"); v.setAttribute("data-field", "valore"); v.setAttribute("data-where", "id=" + r.id);
+    const d = document.createElement("span"); d.className = "d t-" + (r.tono || "neutro"); d.textContent = r.var_txt;
+    const p = document.createElement("span"); p.className = "p";
+    p.append(document.createTextNode(r.natura + " · " + r.periodo + " · "));
+    if (/^https:\/\//.test(r.url)) { const l = document.createElement("a"); l.href = r.url; l.textContent = r.fonte; p.append(l); } else p.append(document.createTextNode(r.fonte));
+    c.append(a, v, d, p); el.append(c);
+  });
+});
+
+dash.draw("decisioni", (tb) => {
+  const k = dash.data("decisioni");
+  tb.replaceChildren();
+  if (k.status === "error") { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.className = "mv-fail"; td.textContent = "Impossibile caricare le decisioni."; return; }
+  if (k.status !== "ok") return;
+  k.data.forEach((r) => {
+    const tr = tb.insertRow();
+    ["area", "giudizio", "confidenza", "evidenze", "rischio", "azione"].forEach((f) => {
+      const td = tr.insertCell(); td.textContent = r[f] ?? "";
+      if (f === "giudizio") td.className = "mv-verdict";
+    });
+  });
+});
+</script>
