@@ -24,8 +24,8 @@ def widths(ws, w):
         ws.column_dimensions[get_column_letter(i)].width = x
 
 
-D = "2026-12-09"
-PREV = "2026-12-02"
+D = "2026-12-16"
+PREV = "2026-12-09"
 S = {  # fonti
  "IMM": "https://www.immobiliare.it/mercato-immobiliare/veneto/venezia/",
  "IDE": "https://www.idealista.it/valutazione-di-immobili/mestre-venezia",
@@ -64,6 +64,12 @@ S = {  # fonti
  "IMMT": "https://www.immobiliare.it/info/ufficio-stampa/2026/i-tempi-di-vendita-degli-immobili-crescono-in-tutta-italia-6-soprattutto-al-sud-e-nelle-isole-2832/",
  "IMMOSS": "https://quifinanza.it/mercato-immobiliare/mercato-immobiliare-novembre-2026/1022728/",
  "RCS": "https://www.radiocastelluccio.com/la-bce-alza-i-tassi-ma-il-mutuo-a-tasso-fisso-costa-meno-il-paradosso-di-dicembre/",
+ "MOL14": "https://www.mutuionline.it/news/aggiornamento-tassi/00049253-aggiornamento-tassi-lunedi-14-dicembre-2026.asp",
+ "MOL11": "https://www.mutuionline.it/news/aggiornamento-tassi/00049205-aggiornamento-tassi-venerdi-11-dicembre-2026.asp",
+ "BCE93": "https://www.orafinanza.it/it/bce-gli-analisti-si-dividono-sui-tassi-dopo-l-ultimo-rialzo-dell-anno",
+ "BCEWW": "https://www.we-wealth.com/news/preview-bce-riunione-dicembre-2026",
+ "NOM": "https://www.soldionline.it/notizie/macroeconomia/case-compravendite-giu-a-763mila-nel-2026-cosa-sta-frenando-il-mercato",
+ "VENREG": "https://hostmate.it/regole-affitti-brevi-venezia/",
 }
 
 # ---------- Mio immobile ----------
@@ -184,11 +190,12 @@ o["A23"] = "Indicatori nazionali dai portali (proxy dell'inventario)"; o["A23"].
 hdr(o, 24, ["Indicatore", "Area", "Valore", "Periodo", "Valore periodo prec.", "Variazione", "Natura / note", "Link"])
 nat = [("Stock annunci vendita – var. t/t", "Italia", -0.056, "Q3-2026", 0.012, None, "idealista; a/a −2,0%. Calo in tutti i grandi mercati", S["IDSTK"]),
        ("Prezzi richiesti case usate – var. t/t", "Italia", -0.011, "Q3-2026", 0.006, None, "idealista (metodologia aggiornata: confronti con cautela)", S["IDQ3"]),
-       ("Tempo medio di vendita (mesi) – annunci", "Italia", 5.5, "2026", 5.2, None, "Immobiliare.it Insights: +6% a/a, in aumento in tutte le macro-aree (NUOVO 09/12)", S["IMMT"])]
+       ("Tempo medio di vendita (mesi) – annunci", "Italia", 5.5, "2026", 5.2, None, "Immobiliare.it Insights: +6% a/a, in aumento in tutte le macro-aree", S["IMMT"]),
+       ("Compravendite 2026 previste – var. a/a", "Italia", -0.011, "previsione 2026", None, None, "Nomisma 3° Osservatorio (01/12): ~763.000 compravendite; nuovo calo atteso nel 2027 (NUOVO 16/12, PREVISIONE non dato)", S["NOM"])]
 for i, r in enumerate(nat, 25):
     for j, v in enumerate(r, 1):
         c = o.cell(row=i, column=j, value=v); c.fill = NEW
-    o.cell(row=i, column=6, value=f'=C{i}-E{i}')
+    o.cell(row=i, column=6, value=f'=IF(E{i}="","n.d.",C{i}-E{i})')
     for cc in (3, 5, 6): o.cell(row=i, column=cc).number_format = '+0.0%;-0.0%'
 for cc in (3, 5, 6): o.cell(row=27, column=cc).number_format = '0.0'
 widths(o, [50, 10, 12, 10, 14, 12, 52, 70])
@@ -198,14 +205,14 @@ m = wb.create_sheet("Mutui_Tassi")
 m["A1"] = "Mutui e tassi – mutuo tipo €250.000, anticipo 20%, 25 anni"; m["A1"].font = T
 hdr(m, 3, ["Indicatore", "Valore attuale", "Data", "Valore report prec.", "Data prec.", "Variazione (p.p.)", "Link"])
 md = [
-("Euribor 1M", 0.02567, "08/12/2026", 0.02491, "01/12/2026", S["MOL8"]),
-("Euribor 3M", 0.02753, "08/12/2026", 0.02783, "01/12/2026", S["MOL8"]),
-("Euribor 6M", 0.03108, "08/12/2026", 0.03050, "01/12/2026", S["MOL8"]),
-("Euribor 12M", 0.03303, "08/12/2026", 0.03324, "01/12/2026", S["MOL8"]),
-("IRS 10A", 0.0327, "08/12/2026", 0.0339, "01/12/2026", S["MOL8"]),
-("IRS 20A", 0.0332, "08/12/2026", 0.0345, "01/12/2026", S["MOL8"]),
-("IRS 25A", 0.0327, "08/12/2026", 0.0340, "01/12/2026", S["MOL8"]),
-("IRS 30A", 0.0320, "08/12/2026", 0.0332, "01/12/2026", S["MOL8"]),
+("Euribor 1M", 0.02610, "14/12/2026", 0.02567, "08/12/2026", S["MOL14"]),
+("Euribor 3M", 0.02903, "14/12/2026", 0.02753, "08/12/2026", S["MOL14"]),
+("Euribor 6M", 0.03130, "14/12/2026", 0.03108, "08/12/2026", S["MOL14"]),
+("Euribor 12M", 0.03287, "14/12/2026", 0.03303, "08/12/2026", S["MOL14"]),
+("IRS 10A", 0.0322, "14/12/2026", 0.0327, "08/12/2026", S["MOL14"]),
+("IRS 20A", 0.0329, "14/12/2026", 0.0332, "08/12/2026", S["MOL14"]),
+("IRS 25A", 0.0324, "14/12/2026", 0.0327, "08/12/2026", S["MOL14"]),
+("IRS 30A", 0.0317, "14/12/2026", 0.0320, "08/12/2026", S["MOL14"]),
 ("BCE tasso depositi", 0.025, "29/10/2026", 0.025, "29/10/2026", S["BCE"]),
 ("TAEG medio nuovi mutui casa (BdI)", 0.0405, "set-2026", 0.0399, "ago-2026", S["TAEG"]),
 ("Tasso iniziale medio FISSO (BdI)", 0.0367, "set-2026", None, "", S["TAEG"]),
@@ -231,7 +238,7 @@ calc = [("Prezzo acquisto (€)", 250000), ("Anticipo %", 0.20), ("Importo mutuo
 ("Rata stessa base report prec. (IRS25 prec.+spread)", "=PMT((D10+B26)/12,B25*12,-B24)"), ("Δ rata vs report prec. (€/mese)", "=B32-B33"),
 ("Sensitività: +0,25 p.p. sul fisso (€/mese)", "=PMT((B27+0.0025)/12,B25*12,-B24)-B29"),
 ("Reddito netto mensile minimo (rata ≤ 33%)", "=B29/0.33"),
-("Variabile se BCE +25 bp il 17/12 (Euribor3M+0,25 + spread implicito)", "=PMT((B28+0.0025)/12,B25*12,-B24)"),
+("Variabile BdI + 0,25 p.p. (scenario rialzo BCE 17/12)", "=PMT((B28+0.0025)/12,B25*12,-B24)"),
 ("Rata variabile con Euribor 3M + spread 1,0% (€)", "=PMT((B5+0.01)/12,B25*12,-B24)"),
 ("Stessa rata con Euribor 3M report prec. (€)", "=PMT((D5+0.01)/12,B25*12,-B24)")]
 for i, (a, b) in enumerate(calc, 22):
@@ -241,8 +248,8 @@ for r in (23, 26, 27, 28, 31): m.cell(row=r, column=2).number_format = '0.00%'
 for r in (22, 23, 25, 26): m.cell(row=r, column=2).fill = INP
 m["C27"] = "BdI: media nuovi contratti; NON è un'offerta personalizzata"
 m["A41"] = "Accessibilità credito (TAEG BdI)"; m["B41"] = '=IF(B13>D13,"in peggioramento",IF(B13<D13,"in miglioramento","stabile"))'
-m["A42"] = "Prossimo evento: riunione BCE 17/12/2026 – rialzo di 25 bp atteso (~84% secondo i prezzi di mercato). Curva IRS in calo (−12/−13 bp in settimana): il fisso si è già sganciato dal rialzo atteso sul breve. Valori 08/12 da estratto MutuiOnline; altre fonti danno IRS25 al 3,31% il 07/12 → verificare."
-m["G42"] = S["RCS"]
+m["A42"] = "Settimana 08/12→14/12: Euribor 3M +15 bp (2,753%→2,903%) – il mercato monetario sconta già il rialzo BCE del 17/12 (probabilità ~93% sui derivati). Curva lunga ancora in calo: IRS 25A 3,24% (−3 bp), IRS 10A 3,22% (−5 bp). Differenza fisso−variabile in restringimento. Fixing MutuiOnline 14/12 (via estratto di ricerca: verificare sulla fonte)."
+m["G42"] = S["BCE93"]
 widths(m, [62, 16, 13, 17, 13, 15, 70])
 
 # ---------- Affitti e rendimenti ----------
@@ -282,6 +289,7 @@ hdr(s, 2, ["Data report", "Prezzo rich. Mestre €/mq", "Var. sett.", "Var. 4 se
 hist = [  # valori congelati
     ("2026-11-25", 2190, None, 12.86, 0.0341, 0.02825, 0.077, 5.5, 50.6),
     ("2026-12-02", 2190, None, 12.86, 0.0340, 0.02783, 0.077, 5.5, 50.6),
+    ("2026-12-09", 2190, None, 12.86, 0.0327, 0.02753, 0.077, 5.5, 50.6),
 ]
 FIRST = 3
 for k, h in enumerate(hist):
@@ -324,7 +332,7 @@ for rr in range(FIRST, 60):
     s.cell(row=rr, column=8).number_format = '0.00%'; s.cell(row=rr, column=9).number_format = '0.000%'; s.cell(row=rr, column=10).number_format = '0.0%'
     s.cell(row=rr, column=14).number_format = '0.0'
 s["A62"] = "Var. su 1/4/12/52 settimane = confronto con la riga di N settimane prima (\"n.d.\" finché lo storico non è abbastanza lungo). Ogni settimana: incollare come VALORI la riga corrente prima di aggiungerne una nuova."
-s["A63"] = "Riga 2026-11-25: tassi del fixing 18/11. Riga 2026-12-02: fixing 01/12. Riga 2026-12-09: fixing 08/12 (confronto a 1 settimana pieno)."
+s["A63"] = "Riga 2026-11-25: tassi del fixing 18/11. Riga 2026-12-02: fixing 01/12. Riga 2026-12-09: fixing 08/12. Riga 2026-12-16: fixing 14/12."
 widths(s, [12, 14, 9, 9, 12, 11, 12, 9, 10, 10, 10, 11, 11, 14, 20, 12, 12, 12])
 
 # ---------- Decisioni ----------
@@ -332,10 +340,10 @@ d = wb.create_sheet("Decisioni")
 d["A1"] = "Decisioni operative e azioni (non è consulenza finanziaria personalizzata)"; d["A1"].font = T
 hdr(d, 3, ["Area / oggetto", "Giudizio", "Confidenza", "Evidenza 1", "Evidenza 2", "Evidenza 3", "Rischio principale", "Azione entro 7 giorni"])
 dd = [
-("Mestre (area prioritaria Domia)", "MANTENERE", "Media", "Immobiliare.it Mestre 2.122 €/mq a ottobre (+0,6% m/m); mediana paniere 2.190 €/mq, invariata", "OMI Q3: compravendite Italia −0,4% a/a; tempi di vendita Immobiliare.it 5,5 mesi (+6% a/a); sconto BdI 7,7%", "Rendimento lordo ~7,0% (canone 12,9 €/mq) ≈ 7,6% sul prezzo di chiusura stimato", "Domanda in rallentamento (tempi più lunghi, volumi piatti) mentre il 69% degli acquisti usa il mutuo", "Scaricare da Geopoi le quotazioni OMI del 1° sem. 2026 (zone Mestre) e inserirle in Prezzi_Quotazioni!C19"),
-("Venezia centro storico", "MANTENERE", "Bassa", "Comune 3.432 €/mq a ottobre (+2,6% a/a, da 3.423 a settembre)", "Canone comune 15,38 €/mq (−0,8% vs settembre); San Marco-Rialto 6.032 €/mq (set)", "Moratoria affitti brevi in scadenza il 31/12/2026 (mancano 22 giorni)", "Regole 2027 sulle locazioni turistiche ancora da confermare", "Verificare sul sito del Comune / Consiglio comunale il regime delle locazioni turistiche dal 01/01/2027"),
-("Provincia di Venezia", "MANTENERE", "Bassa", "Veneto 2.283 €/mq, +6,9% a/a (Immobiliare.it ott.) vs −0,8% t/t (RealAdvisor Q3)", "Compravendite Italia Q3 −0,4% a/a; prima casa 73,6% degli acquisti PF", "Stock annunci Italia −5,6% t/t (idealista Q3)", "Segnali divergenti tra portali; nessun dato provinciale OMI Q3 consultato", "Definire i comuni/CAP da monitorare per sostituire il dato provinciale"),
-("Mutuo (se in essere a variabile)", "RINEGOZIARE O SURROGARE – da valutare", "Media", "IRS 25A 3,27% (−13 bp in settimana): minimo delle ultime 5 rilevazioni del report", "Euribor 3M 2,753% (−3 bp) ma futures ~2,86-2,87% e BCE +25 bp atteso il 17/12 (~84%)", "Rata tipo IRS25+0,9%: 1.075 €/mese (−14,5 € vs 02/12)", "La curva lunga può rimbalzare dopo il 17/12; spread bancari non osservati", "Chiedere entro il 16/12 2 preventivi di surroga a tasso fisso e confrontare il TAEG con banca o mediatore creditizio abilitato"),
+("Mestre (area prioritaria Domia)", "MANTENERE", "Media", "Mediana paniere 2.190 €/mq (invariata); chiusura stimata ~2.021 €/mq con sconto BdI 7,7%", "Volumi deboli: OMI Q3 −0,4% a/a; Nomisma 2026 ~763.000 (−1,1%), calo atteso anche nel 2027", "Rendimento lordo ~7,0% (canone 12,9 €/mq), 7,6% sul prezzo di chiusura stimato", "Rialzo BCE del 17/12 e Euribor in salita frenano chi compra a variabile (69% degli acquisti usa il mutuo)", "Scaricare da Geopoi le quotazioni OMI del 1° sem. 2026 (zone Mestre) e inserirle in Prezzi_Quotazioni!C19"),
+("Venezia centro storico", "MANTENERE", "Bassa", "Comune 3.432 €/mq a ottobre (+2,6% a/a), nessun dato più recente", "Canone comune 15,38 €/mq (ottobre); San Marco-Rialto 6.032 €/mq (set)", "Sperimentazione locazioni turistiche in scadenza il 31/12/2026 (mancano 15 giorni), nessuna proroga trovata", "Regime 2027 sulle locazioni turistiche ancora non chiarito", "Verificare con il Comune di Venezia (SUAP / delibere del Consiglio) cosa vale dal 01/01/2027 per chi affitta oltre 120 giorni"),
+("Provincia di Venezia", "MANTENERE", "Bassa", "Veneto 2.283 €/mq, +6,9% a/a (Immobiliare.it ott.) vs −0,8% t/t (RealAdvisor Q3)", "Compravendite Italia Q3 −0,4% a/a; Nomisma 2026 −1,1%", "Stock annunci Italia −5,6% t/t (idealista Q3)", "Segnali divergenti tra portali; nessun dato provinciale OMI Q3 consultato", "Definire i comuni/CAP da monitorare per sostituire il dato provinciale"),
+("Mutuo (se in essere a variabile)", "RINEGOZIARE O SURROGARE – da valutare", "Media", "Euribor 3M 2,903% (+15 bp in settimana), BCE +25 bp atteso il 17/12 (~93%)", "IRS 25A 3,24% (−3 bp): minimo delle rilevazioni del report", "Divario rata fisso (IRS25+0,9%) − variabile (Euribor+1%) sceso a ~26 €/mese (era ~46)", "Spread bancari non osservati; la curva lunga può risalire dopo le proiezioni BCE", "Chiedere entro il 23/12 due preventivi di surroga a tasso fisso e confrontare il TAEG con la propria banca o un mediatore creditizio abilitato"),
 ("Il mio immobile", "ATTENDERE", "Bassa", "Mancano superficie, indirizzo e stato: la stima è solo illustrativa", "Esempio 80 mq a Mestre ≈ 150–173 k€ (centrale ~162 k€, invariato)", "Mercato equilibrato: leverage 50,6/100", "Decisione su dati incompleti", "Compilare le celle gialle del foglio Mio_Immobile (mq, CAP, stato, mutuo)"),
 ]
 for i, r in enumerate(dd, 4):
@@ -383,18 +391,18 @@ hdr(db, 5, ["KPI", "Valore", "Natura", "Var. vs report prec.", "Fonte/periodo"])
 k = [("Prezzo richiesto Mestre (mediana fonti) €/mq", "=Prezzi_Quotazioni!C12", "richiesto", f"=Storico_Settimanale!C{cur}", "paniere 5 portali; Immobiliare.it aggiornato a ott."),
 ("Prezzo chiusura stimato Mestre €/mq", "=Prezzi_Quotazioni!C25", "stimato", "invariato", "richiesto × (1-sconto BdI)"),
 ("IPAB Italia a/a", "=Prezzi_Quotazioni!F20", "transato (indice)", "invariato (Q3 il 17/12)", "ISTAT Q2-2026"),
-("Compravendite Italia a/a (OMI)", "=Offerta_Ribassi!C10", "transazioni", "NUOVO (Q2 era +0,1%)", "OMI Q3-2026"),
+("Compravendite Italia a/a (OMI)", "=Offerta_Ribassi!C10", "transazioni", "invariato (trimestrale)", "OMI Q3-2026"),
 ("Stock annunci Italia t/t (idealista)", -0.056, "annunci", "invariato", "idealista Q3-2026"),
 ("Annunci attivi Mestre", '=IF(Offerta_Ribassi!C12="","n.d.",Offerta_Ribassi!C12)', "annunci", "n.d.", "LACUNA"),
 ("Nuovi annunci settimana", '=IF(Offerta_Ribassi!C13="","n.d.",Offerta_Ribassi!C13)', "annunci", "n.d.", "LACUNA"),
 ("Sconto medio richiesta→chiusura", "=Offerta_Ribassi!C5", "sondaggio", "invariato (trimestrale)", "BdI Q3-2026"),
 ("Tempi di vendita (mesi)", "=Offerta_Ribassi!C6", "sondaggio", "invariato (trimestrale)", "BdI Q3-2026"),
-("IRS 25A", "=Mutui_Tassi!B10", "mercato", '=TEXT(Mutui_Tassi!F10*100,"+0;-0")&" bp vs 01/12"', "MutuiOnline 08/12"),
-("Euribor 3M", "=Mutui_Tassi!B5", "mercato", '=TEXT(Mutui_Tassi!F5*100,"+0.0;-0.0")&" bp vs 01/12"', "MutuiOnline 08/12"),
+("IRS 25A", "=Mutui_Tassi!B10", "mercato", '=TEXT(Mutui_Tassi!F10*100,"+0;-0")&" bp vs 08/12"', "MutuiOnline 14/12"),
+("Euribor 3M", "=Mutui_Tassi!B5", "mercato", '=TEXT(Mutui_Tassi!F5*100,"+0.0;-0.0")&" bp vs 08/12"', "MutuiOnline 14/12"),
 ("TAEG medio nuovi mutui", "=Mutui_Tassi!B13", "media BdI", "invariato (ottobre non ancora uscito)", "BdI set-2026"),
 ("Rata mutuo tipo (fisso BdI) €/mese", "=Mutui_Tassi!B29", "calcolo", "invariata", "200 k€, 25 anni"),
 ("Rata IRS25+spread 0,9% €/mese", "=Mutui_Tassi!B32", "calcolo", '=TEXT(Mutui_Tassi!B34,"+0.00;-0.00")&" €/mese"', "200 k€, 25 anni"),
-("Canone richiesto Mestre €/mq/mese", "=Affitti_Rendimenti!C5", "richiesto", "invariato (comune Venezia −0,8% m/m)", "portali ago–set"),
+("Canone richiesto Mestre €/mq/mese", "=Affitti_Rendimenti!C5", "richiesto", "invariato (nessun dato nuovo accessibile)", "portali ago–set"),
 ("Rendimento lordo Mestre", "=Affitti_Rendimenti!F5", "calcolo", "invariato", "canone/prezzo richiesto")]
 for i, r in enumerate(k, 6):
     for j, v in enumerate(r, 1): db.cell(row=i, column=j, value=v)
@@ -402,15 +410,15 @@ fmt = {6: '#,##0', 7: '#,##0', 8: '+0.0%;-0.0%', 9: '+0.0%;-0.0%', 10: '+0.0%;-0
 for r, f in fmt.items(): db.cell(row=r, column=2).number_format = f
 db.cell(row=6, column=4).number_format = '+0.0%;-0.0%'
 db["A23"] = "Sintesi"; db["A23"].font = Font(bold=True)
-summ = ["1) Tassi: settimana migliore da inizio report. IRS 25A 3,27% (−13 bp), IRS 20A 3,32% (−13 bp); Euribor 3M 2,753% (−3 bp). Rata tipo IRS25+0,9%: −14,5 €/mese.",
-"2) BCE 17/12: rialzo di 25 bp ancora atteso (~84%). Il variabile salirà, il fisso ha già prezzato il rialzo: finestra da verificare per chi valuta surroga a fisso.",
-"3) Transazioni: OMI Q3 Italia ~174.000 compravendite (−0,4% a/a), primo segno negativo dopo Q2 +0,1%. Tempi di vendita Immobiliare.it 5,5 mesi (+6% a/a).",
-"4) Prezzi: Mestre Immobiliare.it 2.122 €/mq a ottobre (+0,6% m/m); comune di Venezia 3.432 (+2,6% a/a). Mediana del paniere ferma a 2.190 €/mq.",
-"5) Mancano: IPAB Q3 (17/12), TAEG BdI ottobre, annunci attivi/ribassi a livello Mestre (portali non raggiungibili)."
+summ = ["1) Variabile in salita: Euribor 3M 2,903% (+15 bp in settimana) sconta il rialzo BCE del 17/12 (~93%). Rata variabile tipo (Euribor+1%) +16 €/mese a 1.045 €.",
+"2) Fisso ancora in calo: IRS 25A 3,24% (−3 bp), IRS 10A 3,22% (−5 bp). Rata tipo IRS25+0,9%: 1.071 €/mese (−3 €). Divario fisso−variabile sceso a ~26 €/mese.",
+"3) Volumi: Nomisma prevede ~763.000 compravendite nel 2026 (−1,1%) e un nuovo calo nel 2027, coerente con OMI Q3 −0,4% a/a.",
+"4) Prezzi Mestre/Venezia: nessun aggiornamento verificabile (portali non raggiungibili); mediana paniere ferma a 2.190 €/mq. IPAB ISTAT Q3 atteso il 17/12.",
+"5) Venezia: la sperimentazione sulle locazioni turistiche scade il 31/12/2026 e non risultano proroghe pubblicate. Lacune: annunci/ribassi a livello Mestre, TAEG BdI di ottobre."
 ]
 for i, t in enumerate(summ, 24): db.cell(row=i, column=1, value=t)
 db["A30"] = "Decisione consigliata"; db["A30"].font = Font(bold=True)
-db["B30"] = "Mestre: MANTENERE (media) · Mio immobile: ATTENDERE (dati mancanti) · Mutuo variabile: preventivi di surroga a fisso entro il 16/12"
+db["B30"] = "Mestre: MANTENERE (media) · Mio immobile: ATTENDERE (dati mancanti) · Mutuo variabile: preventivi di surroga a fisso entro il 23/12"
 widths(db, [46, 22, 18, 34, 36])
 
 # Fonti
